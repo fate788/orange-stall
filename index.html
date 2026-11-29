@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f0df">
+  <meta name="description" content="在海边市集经营点心摊，煎好橙香吐司和蜜橙松饼，赶在客人失去耐心前上菜。">
+  <title>橘子小摊 · 原创料理小游戏</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="header shell">
+    <a class="brand" href="https://fate788.github.io/personal-blog/projects/orangestall/index.html"><span class="brand-fruit" aria-hidden="true"></span>橘子小摊</a>
+    <a class="back" href="https://fate788.github.io/personal-blog/">李子衡的作品集 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="shell">
+    <section id="board" class="game" data-state="intro" aria-label="橘子小摊">
+      <div class="statusbar">
+        <div class="shift-title"><i aria-hidden="true"></i><span id="shift-name">清晨开摊</span></div>
+        <div class="hud" aria-label="本班次进度">
+          <div><span>剩余</span><strong id="clock">1:00</strong></div>
+          <div><span>完成</span><strong id="served">0</strong><small id="goal">/ 6</small></div>
+          <div><span>得分</span><strong id="points">0</strong></div>
+        </div>
+        <button id="pause" class="pause" type="button" title="Esc 暂停" disabled><span aria-hidden="true">Ⅱ</span><span>暂停</span></button>
+      </div>
+
+      <section class="market" aria-label="点单队伍">
+        <div class="market-sky" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="awning" aria-hidden="true"></div>
+        <div class="stalls" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="market-plants" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="queue" class="queue"></div>
+        <div class="counter-rim" aria-hidden="true"></div>
+
+        <div class="overlay" id="overlay" aria-labelledby="overlay-title">
+          <div class="overlay-panel">
+            <p class="overlay-label" id="overlay-label">今日菜单</p>
+            <h1 id="overlay-title">橘子小摊</h1>
+            <p id="overlay-copy">给市集客人煎吐司和松饼。看准火候翻面，趁热出锅，点客人上菜。</p>
+            <p class="overlay-result" id="overlay-result" hidden></p>
+            <div class="overlay-actions">
+              <button id="start" class="action" type="button">开始营业 <span aria-hidden="true">→</span></button>
+              <button id="secondary" class="soft-action" type="button" hidden></button>
+            </div>
+          </div>
+          <div class="illustration" aria-hidden="true">
+            <div class="plate-cover"><i></i><i></i><i></i></div>
+            <div class="fruit-basket"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="cover-spark"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="coach"><p id="instruction" aria-live="polite">备料下锅，等提示翻面，再出锅上菜。</p><span id="combo" hidden></span></div>
+
+      <section class="worktop" aria-label="备餐台">
+        <div class="station prep">
+          <h2>备料</h2>
+          <div class="prep-buttons">
+            <button type="button" data-prep="toast" aria-keyshortcuts="1"><span class="dish toast" aria-hidden="true"></span><strong>橙香吐司</strong></button>
+            <button type="button" data-prep="pancake" aria-keyshortcuts="2"><span class="dish pancake" aria-hidden="true"></span><strong>蜜橙松饼</strong></button>
+          </div>
+        </div>
+        <div class="station cook">
+          <h2>煎锅</h2>
+          <div class="pan-buttons">
+            <button type="button" class="pan-station" data-pan="0" data-phase="empty" aria-keyshortcuts="Q"><span class="pan-art" aria-hidden="true"><i class="sizzle"></i><span class="dish" hidden></span></span><strong>空锅</strong><span class="heat" aria-hidden="true"><i></i></span></button>
+            <button type="button" class="pan-station" data-pan="1" data-phase="empty" aria-keyshortcuts="W"><span class="pan-art" aria-hidden="true"><i class="sizzle"></i><span class="dish" hidden></span></span><strong>空锅</strong><span class="heat" aria-hidden="true"><i></i></span></button>
+          </div>
+        </div>
+        <div class="station handoff">
+          <h2>托盘</h2>
+          <div id="tray" class="tray" data-full="false">
+            <span class="tray-plate" aria-hidden="true"><span class="dish" hidden></span></span>
+            <strong id="tray-label">空托盘</strong>
+            <button id="discard" type="button" class="discard" aria-label="清空托盘" title="清空托盘" hidden><span aria-hidden="true">×</span></button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <nav class="shifts" aria-label="选择班次">
+      <button id="shift-1" type="button" data-shift="1" aria-current="true"><i class="shift-icon sun" aria-hidden="true"></i><span><strong>清晨开摊</strong><small>60 秒 · 目标 6 单</small></span><span class="record" hidden></span></button>
+      <button id="shift-2" type="button" data-shift="2" aria-current="false"><i class="shift-icon rush" aria-hidden="true"></i><span><strong>午间高峰</strong><small>75 秒 · 目标 11 单</small></span><span class="record" hidden></span></button>
+    </nav>
+
+    <footer class="footer">
+      <p class="key-guide"><kbd>1</kbd> <kbd>2</kbd> 备料 <kbd>Q</kbd> <kbd>W</kbd> 煎锅 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 上菜</p>
+      <p class="touch-guide">轻点备料、锅面和客人即可操作</p>
+      <label><input type="checkbox" id="motion"> 减少动画</label>
+    </footer>
+    <noscript>请开启 JavaScript 后开始营业。</noscript>
+  </main>
+</body>
+</html>
